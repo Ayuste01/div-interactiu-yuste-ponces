@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div>
+      <label for="colores">
+        <input
+          type="text"
+          name="color"
+          id="color"
+          placeholder="Introduce rojo/azul"
+        />
+      </label>
+      <button id="btn">Enviar</button>
+    </div>
+    <div
+      id="caja"
+      style="
+        width: 100px;
+        height: 100px;
+        border: solid 1px #333;
+        position: absolute;
+        top: 200px;
+        left: 200px;
+      "
+    >
+      <p></p>
+    </div>
+    <script>
+      let color = document.querySelector("#color");
+      let btn = document.querySelector("#btn");
+      let caja = document.querySelector("#caja");
+      console.log(color.value)
+    //   defino las variables seleccionandolas por el id
+    btn.addEventListener("click", function(){
+        console.log(color.value)    
+        if(color.value == "rojo"){
+            console.log("has cambiado a rojo")
+            caja.innerText = "rojo"
+            caja.style.backgroundColor = "red"
+        }
+
+        if(color.value == "azul"){
+            console.log("has cambiado a azul")
+            caja.innerText = "azul"
+            caja.style.backgroundColor = "blue"
+        }
+        if(color.value == ""){
+            caja.style.backgroundColor = "black"
+        }
+        
+    })
+
+    let x=200
+    document.addEventListener("keydown", controlteclas)
+    function controlteclas(e){
+        let tecla=e.key
+        if(tecla == "ArrowLeft") {
+        x=x-5
+        document.querySelector("#caja").style.left=x+"px"
+    }
+
+    if(tecla == "ArrowRight") {
+        x=x+5
+        document.querySelector("#caja").style.left=x+"px"
+    }
+    }
+
+
+    </script>
+  </body>
+</html>
